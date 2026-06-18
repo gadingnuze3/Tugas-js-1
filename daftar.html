@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- pengaturan karakter dan tampilan responsive -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- judul halaman -->
+    <title>FORM DAFTAR</title>
+
+    <style>
+        /* background halaman */
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #198754, #20c997);
+        }
+
+        /* buat box */
+        .box {
+            width: 300px;
+            margin: 100px auto; /* posisi tengah */
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* judul */
+        h3 {
+            text-align: center;
+        }
+
+        /* input field*/
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        /* tombol daftar */
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* link */
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Container form -->
+<div class="box">
+    <h3>Daftar Akun</h3>
+
+    <!-- Form daftar, akan menjalankan fungsi daftar() -->
+    <form onsubmit="return daftar()">
+        
+        <!-- Input username -->
+        <label>Username :</label>
+        <input type="text" id="daftarUser" required>
+
+        <!-- Input password -->
+        <label>Password :</label>
+        <input type="password" id="daftarPass" required>
+
+        <!-- Tombol submit -->
+        <button type="submit">Daftar</button>
+    </form> 
+
+    <!-- Link ke halaman login -->
+    <p style="text-align:center; margin-top:10px;">
+        Sudah punya akun? 
+        <a href="login.html">Login</a>
+    </p>
+</div>
+
+<script>
+// Fungsi untuk proses pendaftaran
+function daftar() {
+    
+    // Ambil input dari user
+    let username = document.getElementById("daftarUser").value;
+    let password = document.getElementById("daftarPass").value;
+
+    // Validasi sederhana (tidak boleh kosong)
+    if (username === "" || password === "") {
+        alert("Tidak boleh kosong!");
+        return false; // menghentikan submit
+    }
+
+    // Simpan data ke localStorage
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
+    // Notifikasi berhasil
+    alert("Pendaftaran berhasil!");
+
+    // Redirect ke halaman login
+    window.location.href = "login.html";
+
+    return false; // mencegah reload halaman
+}
+</script>
+
+</body>
+</html>
